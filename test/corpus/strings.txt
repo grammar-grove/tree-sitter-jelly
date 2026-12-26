@@ -1,0 +1,45 @@
+================================================================================
+Interpolation and escapes
+================================================================================
+
+var s = "Hello ${name}, \"you\" pay $5"
+var e = ""
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_declaration
+    (identifier
+      (identifier_content))
+    (string
+      (string_chars)
+      (string_interpolation
+        (identifier
+          (identifier_content)))
+      (string_chars)))
+  (variable_declaration
+    (identifier
+      (identifier_content))
+    (string)))
+
+================================================================================
+Multi-line string with quotes
+================================================================================
+
+var s = """
+He said "hi" and ""bye
+${name}
+"""
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_declaration
+    (identifier
+      (identifier_content))
+    (multi_line_string
+      (string_chars)
+      (string_interpolation
+        (identifier
+          (identifier_content)))
+      (string_chars))))

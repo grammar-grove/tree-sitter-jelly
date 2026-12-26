@@ -1,0 +1,64 @@
+================================================================================
+Line comments
+================================================================================
+
+// heading
+var x = 1 // trailing
+f(a: 1, // inside
+  b: 2)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment
+    (comment_content))
+  (variable_declaration
+    (identifier
+      (identifier_content))
+    (number))
+  (comment
+    (comment_content))
+  (function_call
+    (identifier
+      (identifier_content))
+    (parameter_list
+      (parameter_list_item
+        (identifier
+          (identifier_content))
+        (number))
+      (comment
+        (comment_content))
+      (parameter_list_item
+        (identifier
+          (identifier_content))
+        (number)))))
+
+================================================================================
+Block comments
+================================================================================
+
+/* one line */
+var x = 1
+/*
+ * two * stars
+ **/
+var y = [1, /**/ 2]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (block_comment
+    (block_comment_content))
+  (variable_declaration
+    (identifier
+      (identifier_content))
+    (number))
+  (block_comment
+    (block_comment_content))
+  (variable_declaration
+    (identifier
+      (identifier_content))
+    (array
+      (number)
+      (block_comment)
+      (number))))

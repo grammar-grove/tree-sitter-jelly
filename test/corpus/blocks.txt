@@ -1,0 +1,119 @@
+================================================================================
+If with parentheses and a space
+================================================================================
+
+if (count == 1) {
+  a()
+} else {
+  b()
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (conditional_definition
+    (identifier
+      (identifier_content))
+    (operator)
+    (number)
+    (block
+      (function_call
+        (identifier
+          (identifier_content))
+        (parameter_list)))
+    (conditional_else
+      (block
+        (function_call
+          (identifier
+            (identifier_content))
+          (parameter_list))))))
+
+================================================================================
+If without parentheses
+================================================================================
+
+if count {
+} >> result
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (conditional_definition
+    (identifier
+      (identifier_content))
+    (block)
+    (magic_variable_definition
+      (identifier
+        (identifier_content)))))
+
+================================================================================
+Repeat
+================================================================================
+
+repeat(3) {
+  a()
+} >> repeated
+repeat times {
+}
+repeatEach(list) {
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (repeat_definition
+    (number)
+    (block
+      (function_call
+        (identifier
+          (identifier_content))
+        (parameter_list)))
+    (magic_variable_definition
+      (identifier
+        (identifier_content))))
+  (repeat_definition
+    (identifier
+      (identifier_content))
+    (block))
+  (repeat_each_definition
+    (identifier
+      (identifier_content))
+    (block)))
+
+================================================================================
+Menu
+================================================================================
+
+menu("Pick") {
+  case("One"):
+    a()
+  case "Two":
+    b()
+} >> chosen
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (menu_definition
+    (string
+      (string_chars))
+    (menu_block
+      (menu_case
+        (string
+          (string_chars))
+        (menu_case_body
+          (function_call
+            (identifier
+              (identifier_content))
+            (parameter_list))))
+      (menu_case
+        (string
+          (string_chars))
+        (menu_case_body
+          (function_call
+            (identifier
+              (identifier_content))
+            (parameter_list)))))
+    (magic_variable_definition
+      (identifier
+        (identifier_content)))))

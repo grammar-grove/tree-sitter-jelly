@@ -1,0 +1,160 @@
+================================================================================
+Imports and flags
+================================================================================
+
+import Shortcuts
+#Color: red, #Icon: shortcuts
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (import
+    (identifier
+      (identifier_content)))
+  (flag
+    (flag_delimiter)
+    (identifier
+      (identifier_content))
+    (identifier
+      (identifier_content)))
+  (flag
+    (flag_delimiter)
+    (identifier
+      (identifier_content))
+    (identifier
+      (identifier_content))))
+
+================================================================================
+Variables and numbers
+================================================================================
+
+var name = "World"
+var count = 3
+var ratio = -2.5
+var tight=.5
+var list = ["a", "b",]
+flag = true
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_declaration
+    (identifier
+      (identifier_content))
+    (string
+      (string_chars)))
+  (variable_declaration
+    (identifier
+      (identifier_content))
+    (number))
+  (variable_declaration
+    (identifier
+      (identifier_content))
+    (number))
+  (variable_declaration
+    (identifier
+      (identifier_content))
+    (number))
+  (variable_declaration
+    (identifier
+      (identifier_content))
+    (array
+      (string
+        (string_chars))
+      (string
+        (string_chars))))
+  (set_variable
+    (identifier
+      (identifier_content))
+    (identifier
+      (identifier_content))))
+
+================================================================================
+Calls and magic variables
+================================================================================
+
+wait(seconds: 3)
+text(text: "hi", 2) >> greeting
+show(value: greeting.as(Number))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_call
+    (identifier
+      (identifier_content))
+    (parameter_list
+      (parameter_list_item
+        (identifier
+          (identifier_content))
+        (number))))
+  (function_call
+    (identifier
+      (identifier_content))
+    (parameter_list
+      (parameter_list_item
+        (identifier
+          (identifier_content))
+        (string
+          (string_chars)))
+      (parameter_list_item
+        (number)))
+    (magic_variable_definition
+      (identifier
+        (identifier_content))))
+  (function_call
+    (identifier
+      (identifier_content))
+    (parameter_list
+      (parameter_list_item
+        (identifier
+          (identifier_content))
+        (identifier
+          (identifier_content)
+          (variable_property
+            (variable_property_type)
+            (identifier
+              (identifier_content))))))))
+
+================================================================================
+Functions and macros
+================================================================================
+
+func greet(name: who) {
+  return who
+}
+
+macro note() {
+  alert(alert: "x")
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_definition
+    (identifier
+      (identifier_content))
+    (parameter_list
+      (parameter_list_item
+        (identifier
+          (identifier_content))
+        (identifier
+          (identifier_content))))
+    (block
+      (return_statement
+        (identifier
+          (identifier_content)))))
+  (macro_definition
+    (identifier
+      (identifier_content))
+    (parameter_list)
+    (block
+      (function_call
+        (identifier
+          (identifier_content))
+        (parameter_list
+          (parameter_list_item
+            (identifier
+              (identifier_content))
+            (string
+              (string_chars))))))))
